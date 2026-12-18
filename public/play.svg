@@ -1,0 +1,16 @@
+<svg viewBox="0 0 220 175" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="w" x2=".42" y2="1"><stop stop-color="#fff"/><stop offset=".62" stop-color="#d7e4ff"/><stop offset="1" stop-color="#839ee1"/></linearGradient>
+<linearGradient id="b" x2="0" y2="1"><stop stop-color="#415498"/><stop offset="1" stop-color="#10173a"/></linearGradient>
+<path id="pad" d="M66 34 Q110 40 154 34 Q181 32 191 67 C210 132 195 163 170 142 L143 115 H77 L50 142 C25 163 10 132 29 67 Q39 32 66 34"/>
+<g id="joy"><circle r="19" fill="#121d46"/><circle cy="-3" r="15" fill="url(#b)" stroke="#56659d" stroke-width="2"/></g>
+</defs>
+<g fill="none" stroke="#88ceff" stroke-width="3"><circle cx="23" cy="48" r="6"/><path d="M168 17l13 10m-11 2 9-14M94 150l8 13 8-13Z" stroke="#ffb452"/></g>
+<g transform="rotate(-17 110 90)">
+<use href="#pad" y="10" fill="#101a52"/><use href="#pad" y="6" fill="#687dbc"/><use href="#pad" fill="url(#w)"/>
+<path d="M70 77Q110 94 150 77L145 115H75" fill="url(#b)"/>
+<use href="#joy" x="85" y="96"/><use href="#joy" x="135" y="96"/>
+<path d="M58 48h11v11h11v11H69v11H58V70H47V59h11Z" fill="url(#b)"/>
+<g stroke="#29376c" stroke-width="2.5"><circle cx="158" cy="50" r="6" fill="#36a1ff"/><circle cx="171" cy="64" r="6" fill="#ff8244"/><circle cx="145" cy="64" r="6" fill="#ffce53"/><circle cx="158" cy="78" r="6" fill="#2adab4"/></g>
+<rect x="95" y="47" width="30" height="13" rx="6" fill="#15275e"/><path stroke="#59caff" stroke-width="3" d="M101 53h18"/>
+</g></svg>

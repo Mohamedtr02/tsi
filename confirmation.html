@@ -1,0 +1,9 @@
+{{ if eq .Data.tsi_app "connect" }}
+<div style="font:16px/1.5 Arial,sans-serif;color:#142340;padding:24px;text-align:center">
+<h2 style="color:#245fed">TSI Connect</h2>
+<p>Voici ton code de confirmation</p>
+<p style="font-size:32px;font-weight:bold;letter-spacing:6px">{{ .Token }}</p>
+<p>Saisis-le dans TSI Connect. Ne partage jamais ce code.</p>
+<p>Si tu n’as pas demandé cette inscription, ignore ce message.</p>
+</div>
+{{ end }}
