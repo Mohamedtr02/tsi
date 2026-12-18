@@ -1,4 +1,5 @@
 "use client";
+import General from "./General";
 import { Settings, usePreferences } from "./Preferences";
 import { upload, FilePicker, Assets, Voice, StoryClock } from "./Media";
 import Administration from "./Waiting";
@@ -509,7 +510,7 @@ export default function Page() {
   const list = (
     <>
       {filtered.slice(0, limit).map((x) => card(x))}
-      {!filtered.length && (
+      {!filtered.length && page !== "Groupes" && (
         <div className="card">Aucune publication à afficher.</div>
       )}
       {filtered.length > limit && (
@@ -725,6 +726,7 @@ export default function Page() {
                     .map((p) => member(p))}
                 </div>
               )}
+              {page === "Groupes" && client && <General key={me} self={self} />}
               {list}
             </>
           )}
