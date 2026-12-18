@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useEffectEvent, useState } from "react";
 import { client, Data, Member, Payload } from "./service";
 type Entry = {
   request_id: string;
@@ -118,7 +118,13 @@ function Activity({ entries, users }: { entries: unknown[]; users: Member[] }) {
     </section>
   );
 }
-function Requests({ refresh }: { refresh: () => void }) {
+function Requests({
+  refresh,
+  snapshot,
+}: {
+  refresh: () => void;
+  snapshot: Data;
+}) {
   const [rows, set] = useState<Entry[]>([]),
     [message, say] = useState("Chargement…"),
     [busy, wait] = useState(false);
@@ -135,14 +141,10 @@ function Requests({ refresh }: { refresh: () => void }) {
       say(r.data?.length ? "" : "Aucune demande incomplète.");
     }
     load();
-    const timer = setInterval(() => {
-      if (!document.hidden) load();
-    }, 30000);
     return () => {
       mounted = false;
-      clearInterval(timer);
     };
-  }, []);
+  }, [snapshot]);
   async function review(x: Entry) {
     if (
       !client ||
@@ -248,6 +250,34 @@ export default function Administration({
       if (data) mark(data);
     });
   }, [data, key]);
+  const sync = useEffectEvent(() => send({}));
+  const enabled = !!client && !!data.admin;
+  useEffect(() => {
+    if (!enabled) return;
+    let loading = false,
+      last = 0;
+    async function update() {
+      if (document.hidden || loading || Date.now() - last < 1000) return;
+      loading = true;
+      last = Date.now();
+      try {
+        await sync();
+      } finally {
+        loading = false;
+      }
+    }
+    update();
+    const timer = setInterval(update, 10000);
+    window.addEventListener("focus", update);
+    document.addEventListener("visibilitychange", update);
+    window.addEventListener("online", update);
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener("focus", update);
+      document.removeEventListener("visibilitychange", update);
+      window.removeEventListener("online", update);
+    };
+  }, [enabled]);
   const measures = [
     ["Membres actifs", "user-group"],
     ["En attente", "hourglass-half"],
@@ -296,6 +326,7 @@ export default function Administration({
         <div>
           {client && data.admin && (
             <Requests
+              snapshot={data}
               key={key}
               refresh={() => {
                 reload((n) => n + 1);
